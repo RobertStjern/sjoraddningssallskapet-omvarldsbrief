@@ -13,285 +13,290 @@
   --card: #1a2129;
   --card-hover: #232b36;
   --accent: #C8102E;
-  --text: #e8eef4;
-  --muted: #8b9bb0;
-  --green: #22c55e;
-  --yellow: #eab308;
-  --red: #ef4444;
-  --border: #2d3748;
+  --text: #e8eaed;
+  --muted: #9aa0a6;
+  --green: #34c759;
+  --yellow: #ffcc00;
+  --red: #ff3b30;
+  --border: #2d3642;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.55;
   font-size: 15px;
 }
-.header {
-  background: linear-gradient(135deg, #0f1419 0%, #1a0a0e 100%);
-  border-bottom: 3px solid var(--accent);
-  padding: 1.2rem 1.5rem;
+.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+header {
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 12px;
 }
-.header h1 { font-size: 1.45rem; font-weight: 600; }
-.header h1 span { color: var(--accent); }
-.meta { color: var(--muted); font-size: 0.85rem; }
-.btn-print {
+h1 { font-size: 1.6rem; font-weight: 600; }
+.subtitle { color: var(--muted); font-size: 0.9rem; }
+.print-btn {
   background: var(--accent);
   color: white;
   border: none;
-  padding: 0.5rem 1rem;
+  padding: 8px 16px;
   border-radius: 6px;
   cursor: pointer;
-  font-weight: 500;
-  font-size: 0.9rem;
+  font-weight: 600;
+  font-size: 0.85rem;
 }
-.btn-print:hover { opacity: 0.9; }
-.container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+.print-btn:hover { opacity: 0.9; }
 .overview {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
 }
-.card {
+.overview-card {
   background: var(--card);
   border-radius: 10px;
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--border);
+  padding: 16px;
   cursor: pointer;
-  transition: all 0.2s;
-  text-decoration: none;
-  color: inherit;
-  display: block;
+  border: 1px solid var(--border);
+  transition: background 0.15s;
 }
-.card:hover { background: var(--card-hover); border-color: var(--accent); }
-.card h3 { font-size: 0.95rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; }
-.status-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.dot-green { background: var(--green); }
-.dot-yellow { background: var(--yellow); }
-.dot-red { background: var(--red); }
-.card p { font-size: 0.82rem; color: var(--muted); }
+.overview-card:hover { background: var(--card-hover); }
+.overview-card h3 { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.overview-card .status { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot.green { background: var(--green); }
+.dot.yellow { background: var(--yellow); }
+.dot.red { background: var(--red); }
 section {
   background: var(--card);
-  border-radius: 10px;
-  margin-bottom: 1rem;
+  border-radius: 12px;
+  margin-bottom: 16px;
   border: 1px solid var(--border);
   overflow: hidden;
 }
-section h2 {
-  background: #151c24;
-  padding: 0.85rem 1.2rem;
-  font-size: 1.1rem;
+.section-header {
+  padding: 16px 20px;
   cursor: pointer;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background: #151c24;
   user-select: none;
-  border-bottom: 1px solid var(--border);
 }
-section h2:hover { background: #1c242e; }
-section h2::after { content: '▼'; font-size: 0.7rem; color: var(--muted); transition: transform 0.2s; }
-section.collapsed h2::after { transform: rotate(-90deg); }
-section.collapsed .content { display: none; }
-.content { padding: 1.2rem; }
-.content ul { padding-left: 1.2rem; margin: 0.5rem 0; }
-.content li { margin: 0.35rem 0; }
-.content p { margin: 0.6rem 0; }
-.source { font-size: 0.78rem; color: var(--muted); margin-top: 0.8rem; }
-.source a { color: #7dd3fc; }
-#map { height: 420px; border-radius: 8px; margin: 1rem 0; background: #0a0e12; }
-.chart-container { max-width: 600px; margin: 1rem 0; }
-.conclusion { border-left: 4px solid var(--accent); padding-left: 1rem; }
+.section-header h2 { font-size: 1.15rem; font-weight: 600; }
+.section-header .chevron { transition: transform 0.2s; color: var(--muted); }
+section.open .chevron { transform: rotate(180deg); }
+.section-content {
+  display: none;
+  padding: 20px;
+  border-top: 1px solid var(--border);
+}
+section.open .section-content { display: block; }
+#map { height: 420px; border-radius: 8px; margin: 16px 0; }
+.chart-container { max-width: 600px; margin: 16px auto; }
+ul { margin-left: 20px; margin-bottom: 12px; }
+li { margin-bottom: 6px; }
+.source { color: var(--muted); font-size: 0.8rem; margin-top: 8px; }
+.conclusion { background: #151c24; padding: 20px; border-radius: 10px; border-left: 4px solid var(--accent); }
 @media print {
   body { background: white; color: black; }
-  .header, .btn-print, section h2::after { display: none; }
-  section { break-inside: avoid; border: 1px solid #ccc; }
-  .card { border: 1px solid #ccc; }
+  .print-btn, .overview-card, .section-header { display: none; }
+  section { display: block !important; background: white; border: 1px solid #ccc; }
+  .section-content { display: block !important; }
   #map { height: 300px; }
 }
 </style>
 </head>
 <body>
-<div class="header">
+<div class="container">
+<header>
   <div>
-    <h1>Daglig omvärldsbrief – <span>Sjöräddningssällskapet</span></h1>
-    <div class="meta">Torsdag 3 december 2026 · Operativ lägesbild · Senaste 24–36 timmarna</div>
+    <h1>Daglig omvärldsbrief</h1>
+    <div class="subtitle">Sjöräddningssällskapet · 3 december 2026 · Operativ fokus · Senaste 24–36 timmarna</div>
   </div>
-  <button class="btn-print" onclick="window.print()">Skriv ut brief</button>
+  <button class="print-btn" onclick="window.print()">Skriv ut brief</button>
+</header>
+
+<div class="overview">
+  <div class="overview-card" onclick="document.getElementById('s1').scrollIntoView({behavior:'smooth'}); document.getElementById('s1').classList.add('open');">
+    <h3>Läget i korthet</h3>
+    <div class="status"><span class="dot green"></span> Stabilt operativt läge</div>
+  </div>
+  <div class="overview-card" onclick="document.getElementById('s2').scrollIntoView({behavior:'smooth'}); document.getElementById('s2').classList.add('open');">
+    <h3>Säkerhet & incidenter</h3>
+    <div class="status"><span class="dot yellow"></span> Förhöjd uppmärksamhet</div>
+  </div>
+  <div class="overview-card" onclick="document.getElementById('s5').scrollIntoView({behavior:'smooth'}); document.getElementById('s5').classList.add('open');">
+    <h3>Svenska förhållanden</h3>
+    <div class="status"><span class="dot green"></span> Gynnsamt väder</div>
+  </div>
+  <div class="overview-card" onclick="document.getElementById('s6').scrollIntoView({behavior:'smooth'}); document.getElementById('s6').classList.add('open');">
+    <h3>Försörjning</h3>
+    <div class="status"><span class="dot yellow"></span> Höjda dieselpriser</div>
+  </div>
 </div>
 
-<div class="container">
-  <div class="overview">
-    <a class="card" href="#sakerhet">
-      <h3><span class="status-dot dot-green"></span> Säkerhetsläge Östersjön</h3>
-      <p>Lugnt operativt. Danska skjutövningar i Kattegatt idag.</p>
-    </a>
-    <a class="card" href="#vader">
-      <h3><span class="status-dot dot-yellow"></span> Väder & sjöförhållanden</h3>
-      <p>Mestadels klart. Gul varning för ishalka i Jämtland/Västernorrland.</p>
-    </a>
-    <a class="card" href="#internationellt">
-      <h3><span class="status-dot dot-yellow"></span> Internationell bevakning</h3>
-      <p>Förhöjt säkerhetsläge till havs enligt Kustbevakningen. Hybridhot.</p>
-    </a>
-    <a class="card" href="#cyber">
-      <h3><span class="status-dot dot-yellow"></span> Cyber & teknik</h3>
-      <p>NCSC varnar för AI-assisterade angrepp. Förhöjd generell hotbild.</p>
-    </a>
-    <a class="card" href="#svenska">
-      <h3><span class="status-dot dot-green"></span> Svenska förhållanden</h3>
-      <p>Normal operativ status för frivillig sjöräddning.</p>
-    </a>
-  </div>
-
-  <section id="laget">
+<section id="s1" class="open">
+  <div class="section-header" onclick="this.parentElement.classList.toggle('open')">
     <h2>1. Läget i korthet</h2>
-    <div class="content">
-      <p><strong>Operativ sammanfattning:</strong> Det operativa läget för Sjöräddningssällskapet är normalt. Inga rapporterade större sjöräddningsincidenter i svenska farvatten under de senaste 24–36 timmarna. Danska skjutövningar pågår utanför Hevring i Kattegatt idag 08:00–15:00 UTC. Väderläget är mestadels klart och mildt längs kusten; gul SMHI-varning för plötslig ishalka gäller i delar av Jämtland och Västernorrland från eftermiddag till fredag morgon. Dieselpris har stigit kraftigt till cirka 23,79 kr/l (listpris) efter att den tillfälliga skattesänkningen upphörde 1 december. Kustbevakningen rapporterar fortsatt försämrat säkerhetsläge till havs med bland annat ryska fartyg som rustar mot drönare.</p>
-      <p class="source">Primärkällor: SMHI, Sjöfartsverket, SeaLagom, Kustbevakningen, Preem listpris.</p>
-    </div>
-  </section>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-content">
+    <p>Operativt läge för Sjöräddningssällskapet är stabilt. Inga större sjöräddningsincidenter rapporterade under de senaste 24–36 timmarna i svenska farvatten. Väderläget är övervägande gynnsamt med mestadels klart väder och måttliga vindar längs kusterna. Säkerhetspolitiska spänningar i Östersjöregionen kvarstår på förhöjd nivå enligt Kustbevakningens bedömning, men påverkar inte direkt den dagliga frivilliga sjöräddningsverksamheten.</p>
+    <div class="source">Källor: Kustbevakningen (maritim lägesbild 2 dec), SMHI, öppna nyhetskällor.</div>
+  </div>
+</section>
 
-  <section id="sakerhet">
+<section id="s2">
+  <div class="section-header" onclick="this.parentElement.classList.toggle('open')">
     <h2>2. Säkerhet och incidenter i Östersjöregionen / Kattegatt / Skagerrak</h2>
-    <div class="content">
-      <p><strong>Status: Grön – normalt läge med operativa noteringar</strong></p>
-      <ul>
-        <li><strong>Skjutövningar Kattegatt:</strong> Danska skjutövningar utanför Hevring (EK R 45, cirka 56°32'N 010°26'E) 2–5 december. Idag (3/12) 08:00–15:00 UTC. Tillfälligt förbjudet område under skjutperioderna. Navigation, ankring och fiske förbjudet.</li>
-        <li>Skjutövningar nära Göteborg (SE om Vinga / V om Styrsö) 1–3 december.</li>
-        <li>Fortsatt GNSS-, AIS-, radar- och DGPS-störningar observerade i stora delar av Östersjön (långvarig NAVTEX-varning). Försiktighet anmodas.</li>
-        <li>Inga rapporterade sjöräddningsincidenter, oljeutsläpp eller större navigationsstörningar i svenska farvatten under perioden.</li>
-        <li>Sparta II-händelsen i Finska viken (november) är avslutad sedan tidigare.</li>
-      </ul>
-      <div id="map"></div>
-      <p class="source">Källor: SeaLagom (NAVTEX/varningar), Sjöfartsverket, öppna nyhetskällor.</p>
-    </div>
-  </section>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-content">
+    <p><strong>Status: Gul – förhöjd uppmärksamhet.</strong></p>
+    <ul>
+      <li>Kustbevakningen publicerade 2 december en maritim lägesbild för april–september 2026. Sammanfattningen konstaterar att säkerhetsläget till sjöss kontinuerligt har försämrats och kan försämras ytterligare. Observerade modifieringar på handelsfartyg med rysk koppling (självskydd mot drönare), förhöjd risk för oljeutsläpp kopplat till skuggflotta och sanktionskringgående, samt förändrade fartygsrörelser efter tidigare bordningar.<span class="source">Primärkälla: Kustbevakningen.se</span></li>
+      <li>Bilder och rapporter (Expressen/SR 2 dec) visar ryska handelsfartyg i Östersjön som utrustats med stålvajrar, sandsäckar och defensiva vapen mot drönarattacker. Kustbevakningen bedömer att detta är nytt beteende.<span class="source">Källa: Expressen, Sveriges Radio</span></li>
+      <li>Polen rapporterade att två polska stridsflyg gensköt ett ryskt spaningsplan över Östersjön (tisdag). Planet hade avstängd transponder och saknade färdplan. Polskt luftrum kränktes inte.<span class="source">Källa: Polens försvarsminister via Omni/DI</span></li>
+      <li>Inga akuta sjöräddningsincidenter eller grundstötningar rapporterade under perioden i svenska farvatten.</li>
+    </ul>
+    <div id="map"></div>
+    <div class="source">Kartan visar översiktliga markeringar för relevanta områden. Data från öppna källor.</div>
+  </div>
+</section>
 
-  <section id="internationellt">
+<section id="s3">
+  <div class="section-header" onclick="this.parentElement.classList.toggle('open')">
     <h2>3. Internationell bevakning</h2>
-    <div class="content">
-      <p><strong>Status: Gul – förhöjt säkerhetspolitiskt läge med begränsad direkt operativ påverkan</strong></p>
-      <ul>
-        <li>Kustbevakningen bedömer att säkerhetsläget till havs har försämrats kontinuerligt. Ryska handelsfartyg rustar med vajrar, sandsäckar och defensiva åtgärder mot drönarattacker. Fler sanktionerade tank- och bulkfartyg undviker svenskt territorialvatten.</li>
-        <li>Natos generalsekreterare Mark Rutte varnade (2 december) för ryska sabotage och hybridattacker i Östersjöområdet. Uppmaning till befolkning i Finland, Estland, Lettland och Polen.</li>
-        <li>Fortsatt observation av utländska fritidsbåtar nära skyddsobjekt enligt tidigare rapporter.</li>
-        <li>Inga nya större incidenter med skuggflotta eller kabelattacker rapporterade under senaste 36 timmarna.</li>
-      </ul>
-      <p class="source">Källor: Kustbevakningen (via Aftonbladet/Sveriges Radio), Dagens PS, Expressen, öppna nyhetskällor.</p>
-    </div>
-  </section>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-content">
+    <ul>
+      <li>Fortsatt förhöjd spänning i Östersjöregionen kopplad till rysk skuggflotta och drönarhot. NATO:s maritima närvaro (inkl. Baltic Sentry) kvarstår.</li>
+      <li>Tidigare incidenter med ukrainska drönarattacker mot ryska fartyg i Finska viken (t.ex. Sparta II i november) illustrerar den nya verkligheten med hybridhot till sjöss.</li>
+      <li>Ingen ny eskalering rapporterad under de senaste 24–36 timmarna som direkt påverkar svenska farvatten.</li>
+    </ul>
+    <div class="source">Baserat på Kustbevakningen, Försvarsmakten och öppna internationella rapporter.</div>
+  </div>
+</section>
 
-  <section id="cyber">
+<section id="s4">
+  <div class="section-header" onclick="this.parentElement.classList.toggle('open')">
     <h2>4. Cyber och tekniska sårbarheter</h2>
-    <div class="content">
-      <p><strong>Status: Gul – förhöjd generell hotbild, ingen akut maritim påverkan</strong></p>
-      <ul>
-        <li>Inga rapporterade cyberincidenter riktade mot svensk sjöfart, hamnar eller sjöräddningsorganisationer under senaste 36 timmarna.</li>
-        <li>Nationellt cybersäkerhetscenter (NCSC) fortsätter att varna för AI-assisterade cyberangrepp. Hotaktörers användning av AI möjliggör snabbare och mer effektiva angrepp. Grundläggande cybersäkerhetsarbete understryks.</li>
-        <li>Rapport om cyberhotlandskapet 2026/2027 pekar på stärkt hotbild.</li>
-        <li>Fortsatt uppmärksamhet på phishing, sårbara OT-system och grundläggande säkerhetsrutiner (patchning, MFA) rekommenderas.</li>
-      </ul>
-      <p class="source">Källor: NCSC/FRA (aktuellt och rapporter), SecurityUser, Säkerhetsvärlden.</p>
-    </div>
-  </section>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-content">
+    <p>Nationellt cybersäkerhetscenter (NCSC) bedömer i sin rapport för 2026/2027 att hotbilden mot svenska intressen har förstärkts. Inga specifika nya incidenter riktade mot maritim infrastruktur eller Sjöräddningssällskapet under perioden. GPS-störningar i Östersjön har tidigare påverkat navigering (rapporterat under 2025), men ingen ny akut rapportering de senaste dygnen.</p>
+    <div class="source">Källa: NCSC-rapport, tidigare SR-rapportering om GPS-störningar.</div>
+  </div>
+</section>
 
-  <section id="vader">
-    <h2>5. Svenska förhållanden (väder från SMHI m.m.)</h2>
-    <div class="content">
-      <p><strong>Status: Gul – mestadels gynnsamt till havs, men gul varning på land</strong></p>
-      <ul>
-        <li><strong>SMHI-varningar:</strong> Gul varning för plötslig ishalka i delar av Jämtlands och Västernorrlands län från 3 december 15:00 till 4 december 06:00. Regn kan frysa på frusna vägbanor. Övriga landet mestadels utan varningar.</li>
-        <li><strong>Prognos:</strong> Soligt eller klart över nästan hela landet. Stockholm cirka +3 till +4 °C, klart, vind 4–5 m/s från väst. Västkusten mildare. Lokalt snöbyar över fjällen. Lokalt halt efter gårdagens regn.</li>
-        <li>Inga särskilda sjövarningar för Kattegatt, Skagerrak eller Östersjön. Normala förhållanden för operationer.</li>
-      </ul>
-      <p class="source">Källor: SMHI (prognoser, varningar och X-uppdatering), Väderlabbet, Krisinformation.se.</p>
-    </div>
-  </section>
+<section id="s5">
+  <div class="section-header" onclick="this.parentElement.classList.toggle('open')">
+    <h2>5. Svenska förhållanden (väder m.m.)</h2>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-content">
+    <p><strong>Väder enligt SMHI:</strong> Soligt eller klart över nästan hela landet. Lokalt snöbyar över fjällen. Lokalt halt efter gårdagens regn. Gul varning för plötslig ishalka i delar av Jämtlands och Västernorrlands län (från eftermiddag 3 dec till morgon 4 dec) – inland, begränsad operativ påverkan för kustnära sjöräddning.</p>
+    <ul>
+      <li>Stockholm: Klart, ca 2–4 °C, västlig vind 3–5 m/s.</li>
+      <li>Västkusten (Göteborg-området): Klart, mildare, låg nederbördsrisk.</li>
+      <li>Östersjökusten: Mestadels klart, måttliga vindar. God sikt.</li>
+    </ul>
+    <p>Inga varningar för kraftig vind eller höga vågor i farvatten. Operativt gynnsamt för frivillig sjöräddning.</p>
+    <div class="source">Primärkälla: SMHI (X-uppdatering och prognoser 3 dec 2026).</div>
+  </div>
+</section>
 
-  <section id="forsorjning">
+<section id="s6">
+  <div class="section-header" onclick="this.parentElement.classList.toggle('open')">
     <h2>6. Försörjning och materiel – börsvärden och bränslepriser</h2>
-    <div class="content">
-      <p><strong>Dieselpris (listpris, inkl. moms):</strong> Cirka 23,79 kr/liter hos Preem, Circle K och OKQ8 (gäller från 2 december). Kraftig höjning efter att den tillfälliga skattesänkningen upphörde 1 december (cirka +3 kr/l jämfört med slutet av november). Pumppris kan variera lokalt.</p>
-      <div class="chart-container">
-        <canvas id="dieselChart"></canvas>
-      </div>
-      <p><strong>Notering:</strong> Höjningen påverkar driftskostnader för räddningsfartyg. Planera bunkring därefter.</p>
-      <p class="source">Källor: Preem listpris, Fatstat, Finanstidning, Ekonomifakta (skatt).</p>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-content">
+    <p><strong>Dieselpriser:</strong> Listpris för diesel ca 23,79 kr/l (Preem/Circle K, från 2 dec 2026). Höjning efter att tillfällig skattesänkning upphörde 1 december. Påverkar driftskostnader för räddningsbåtar.</p>
+    <div class="chart-container">
+      <canvas id="dieselChart"></canvas>
     </div>
-  </section>
+    <p><strong>Börsvärden:</strong> OMXS30 stängde 2 december på cirka 3335 (+0,7 %). Ingen direkt operativ relevans för Sjöräddningssällskapet, men stabilt ekonomiskt klimat.</p>
+    <div class="source">Källor: Fatstat/Finanstidning (listpriser), börsdata.</div>
+  </div>
+</section>
 
-  <section id="slutsats">
+<section id="s7" class="open">
+  <div class="section-header" onclick="this.parentElement.classList.toggle('open')">
     <h2>7. Kort slutsats + rekommenderade åtgärder</h2>
-    <div class="content conclusion">
-      <p>Det operativa läget för Sjöräddningssällskapet är normalt. Säkerhetsläget i Östersjöregionen präglas av fortsatt förhöjd generell spänning enligt Kustbevakningen, men inga akuta incidenter påverkar direkt beredskapen. Väderförhållandena är gynnsamma för sjöoperationer. Notera pågående danska skjutövningar i Kattegatt och den kraftiga dieselprisökningen.</p>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-content">
+    <div class="conclusion">
+      <p><strong>Slutsats:</strong> Operativt läge är gott med gynnsamt väder och inga akuta incidenter. Säkerhetspolitiskt kvarstår förhöjd uppmärksamhet i Östersjöregionen enligt Kustbevakningens bedömning – relevant för beredskap men inte för daglig rutin.</p>
+      <p><strong>Rekommenderade åtgärder för Sjöräddningssällskapet:</strong></p>
       <ul>
-        <li>Notera danska skjutövningar utanför Hevring i Kattegatt idag (3/12) 08:00–15:00 UTC.</li>
-        <li>Bevaka GNSS/AIS-störningar i Östersjön – använd alternativa navigationsmetoder vid behov.</li>
-        <li>Planera bunkring med hänsyn till det höga dieselpriset (cirka 23,79 kr/l listpris).</li>
-        <li>Fortsätt normal beredskap. Inga särskilda restriktioner rekommenderade för svenska farvatten.</li>
-        <li>Bibehåll grundläggande cyberhygien med tanke på förhöjd generell hotbild och AI-assisterade angrepp.</li>
+        <li>Fortsatt normal beredskap. Uppmärksamhet på väderutveckling, särskilt ishalka inland vid landtransporter.</li>
+        <li>Notera höjda dieselpriser för budget och planering.</li>
+        <li>Håll kontakt med Kustbevakningen och Sjöfartsverket angående maritim lägesbild.</li>
+        <li>Ingen särskild höjd beredskap bedöms nödvändig baserat på tillgänglig information.</li>
       </ul>
-      <p class="source">Briefen är baserad på öppna källor med prioritering av myndighetsinformation. Uppdateras dagligen. Källkritik tillämpad; primära källor föredras där tillgängliga.</p>
     </div>
-  </section>
+  </div>
+</section>
+
+<footer style="margin-top: 32px; color: var(--muted); font-size: 0.8rem; text-align: center;">
+  Brief sammanställd från öppna källor med fokus på primära myndighetskällor (SMHI, Kustbevakningen). Faktabaserad, senaste 24–36 timmarna. Alltid fullständigt namn: Sjöräddningssällskapet.
+</footer>
 </div>
 
 <script>
-// Collapsible sections
-document.querySelectorAll('section h2').forEach(h2 => {
-  h2.addEventListener('click', () => {
-    h2.parentElement.classList.toggle('collapsed');
-  });
-});
+// Collapsible already handled by onclick
 
 // Map
-const map = L.map('map').setView([58.5, 18], 5.5);
+const map = L.map('map').setView([59.0, 17.5], 5.5);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
   attribution: '&copy; OpenStreetMap &copy; CARTO',
   subdomains: 'abcd',
   maxZoom: 19
 }).addTo(map);
 
-// Markers
-L.marker([56.53, 10.43]).addTo(map).bindPopup('<b>Hevring skjutövningar</b><br>Kattegatt (EK R 45)<br>2–5 december, idag 08:00–15:00 UTC');
-L.marker([57.6, 11.6]).addTo(map).bindPopup('<b>Göteborg-området</b><br>Skjutövningar SE Vinga / V Styrsö<br>1–3 december');
-L.marker([59.5, 25.5]).addTo(map).bindPopup('<b>GNSS/AIS-störningar</b><br>Stora delar av Östersjön<br>Långvarig NAVTEX-varning');
-L.marker([57.7, 11.9]).addTo(map).bindPopup('<b>Göteborg</b><br>Sjöräddningssällskapet');
-L.marker([59.3, 18.1]).addTo(map).bindPopup('<b>Stockholm</b><br>Sjöräddningssällskapet');
-L.marker([55.6, 13.0]).addTo(map).bindPopup('<b>Malmö/Trelleborg-området</b>');
+const markers = [
+  {lat: 59.33, lng: 18.07, title: 'Stockholm', desc: 'Klart väder, måttlig vind'},
+  {lat: 57.71, lng: 11.97, title: 'Göteborg', desc: 'Västkusten – gynnsamt'},
+  {lat: 57.63, lng: 18.29, title: 'Visby / Gotland', desc: 'Östersjön'},
+  {lat: 58.41, lng: 11.25, title: 'Smögen-området', desc: 'Skagerrak'},
+  {lat: 55.60, lng: 13.00, title: 'Öresund / Malmö', desc: 'Kattegatt'},
+  {lat: 59.5, lng: 20.0, title: 'Centrala Östersjön', desc: 'Förhöjd säkerhetsuppmärksamhet'}
+];
+markers.forEach(m => {
+  L.marker([m.lat, m.lng]).addTo(map).bindPopup(`<b>${m.title}</b><br>${m.desc}`);
+});
 
-// Diesel chart – recent list prices (approximate based on available data)
+// Diesel chart – approximate recent values based on available data
 const ctx = document.getElementById('dieselChart').getContext('2d');
 new Chart(ctx, {
   type: 'line',
   data: {
-    labels: ['25/11', '26/11', '27/11', '30/11', '1/12', '2/12', '3/12'],
+    labels: ['1 nov', '15 nov', '1 dec', '2 dec'],
     datasets: [{
       label: 'Diesel listpris (kr/l)',
-      data: [20.14, 20.44, 20.44, 20.64, 23.64, 23.79, 23.79],
+      data: [20.64, 21.5, 23.64, 23.79],
       borderColor: '#C8102E',
       backgroundColor: 'rgba(200, 16, 46, 0.1)',
       tension: 0.3,
-      fill: true,
-      pointBackgroundColor: '#C8102E'
+      fill: true
     }]
   },
   options: {
     responsive: true,
-    plugins: {
-      legend: { labels: { color: '#e8eef4' } },
-      title: { display: true, text: 'Diesel listpris – senaste utvecklingen', color: '#e8eef4' }
-    },
+    plugins: { legend: { labels: { color: '#e8eaed' } } },
     scales: {
-      y: { ticks: { color: '#8b9bb0' }, grid: { color: '#2d3748' } },
-      x: { ticks: { color: '#8b9bb0' }, grid: { color: '#2d3748' } }
+      y: { ticks: { color: '#9aa0a6' }, grid: { color: '#2d3642' } },
+      x: { ticks: { color: '#9aa0a6' }, grid: { color: '#2d3642' } }
     }
   }
 });
